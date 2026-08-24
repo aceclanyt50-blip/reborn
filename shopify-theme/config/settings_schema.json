@@ -227,6 +227,38 @@
     ]
   },
   {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Used exactly as uploaded — desktop header, mobile header and footer all reference this one image. Leave blank to fall back to the store name as a text wordmark."
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "Logo height",
+        "min": 16,
+        "max": 48,
+        "step": 2,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "select",
+        "id": "logo_treatment",
+        "label": "Logo colour treatment",
+        "options": [
+          { "value": "none", "label": "None — use the artwork's own colours" },
+          { "value": "invert_white", "label": "Force solid white (for a dark/black logo file on this black theme)" }
+        ],
+        "default": "none",
+        "info": "Only changes on-screen colour via CSS — never modifies the uploaded file. Use \"Force solid white\" if your logo artwork is black/dark and would otherwise be invisible on the black header/footer."
+      }
+    ]
+  },
+  {
     "name": "Favicon",
     "settings": [
       {

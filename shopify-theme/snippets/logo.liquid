@@ -1,0 +1,28 @@
+{% comment %}
+  REBORN. logo — single source of truth for the desktop header, mobile
+  header and footer, so the same uploaded artwork appears identically
+  everywhere. Renders the file exactly as uploaded via Theme settings →
+  Logo; never redraws, distorts or crops it. Falls back to a text
+  wordmark only when no logo has been uploaded yet.
+
+  "Colour treatment" (Theme settings → Logo) only ever applies a CSS
+  filter for on-screen visibility — it never modifies the uploaded file.
+
+  Usage: {% render 'logo', settings: settings, class: 'site-header__logo' %}
+{% endcomment %}
+{%- liquid
+  assign logo_class = class | default: ''
+  assign logo_height_2x = settings.logo_height | times: 2
+-%}
+{%- if settings.logo -%}
+  <img
+    src="{{ settings.logo | image_url: height: settings.logo_height }}"
+    srcset="{{ settings.logo | image_url: height: settings.logo_height }} 1x, {{ settings.logo | image_url: height: logo_height_2x }} 2x"
+    alt="{{ shop.name }}"
+    class="{{ logo_class }}{% if settings.logo_treatment == 'invert_white' %} logo-invert{% endif %}"
+    style="height: {{ settings.logo_height }}px; width: auto;"
+    width="{{ settings.logo.width }}" height="{{ settings.logo.height }}"
+  >
+{%- else -%}
+  <span class="{{ logo_class }}">{{ shop.name | default: 'REBORN.' }}</span>
+{%- endif -%}

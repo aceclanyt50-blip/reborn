@@ -104,46 +104,51 @@
         {%- endif -%}
       </p>
 
-      {%- if color_option_index -%}
-        <div class="option-group">
-          <p class="eyebrow">{{ 'products.product.colour' | t }} — <span data-selected-color>{{ current_color }}</span></p>
-          <div class="option-group__swatches" data-color-swatches>
-            {%- assign color_option_position = color_option_index | minus: 1 -%}
-            {%- assign color_option = product.options_with_values[color_option_position] -%}
-            {%- for value in color_option.values -%}
-              <button type="button" class="swatch-btn{% if value == current_color %} is-active{% endif %}" data-color-value="{{ value }}" aria-label="{{ value }}" aria-pressed="{% if value == current_color %}true{% else %}false{% endif %}">
-                {% render 'swatch-dot', value: value, settings: settings %}
-              </button>
-            {%- endfor -%}
+      {%- assign product_form_id = 'ProductForm-' | append: section.id -%}
+      {%- form 'product', product, id: product_form_id, class: 'product-form' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-product-form-id-input>
+        <input type="hidden" name="quantity" value="1">
+
+        {%- if color_option_index -%}
+          <div class="option-group">
+            <p class="eyebrow">{{ 'products.product.colour' | t }} — <span data-selected-color>{{ current_color }}</span></p>
+            <div class="option-group__swatches" data-color-swatches>
+              {%- assign color_option_position = color_option_index | minus: 1 -%}
+              {%- assign color_option = product.options_with_values[color_option_position] -%}
+              {%- for value in color_option.values -%}
+                <button type="button" class="swatch-btn{% if value == current_color %} is-active{% endif %}" data-color-value="{{ value }}" aria-label="{{ value }}" aria-pressed="{% if value == current_color %}true{% else %}false{% endif %}">
+                  {% render 'swatch-dot', value: value, settings: settings %}
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if size_option_index -%}
+          <div class="option-group">
+            <div class="option-group__head">
+              <p class="eyebrow">{{ 'products.product.size' | t }}</p>
+              <button type="button" class="eyebrow" style="text-decoration: underline; text-underline-offset: 4px;" data-size-guide-open>{{ 'products.product.size_guide' | t }}</button>
+            </div>
+            <div class="size-btns" data-size-buttons>
+              {%- assign size_option_position = size_option_index | minus: 1 -%}
+              {%- assign size_option = product.options_with_values[size_option_position] -%}
+              {%- for value in size_option.values -%}
+                <button type="button" class="size-btn" data-size-value="{{ value }}">{{ value }}</button>
+              {%- endfor -%}
+            </div>
+            <p class="field-error" data-size-error hidden>{{ 'products.product.select_size' | t }}</p>
+          </div>
+        {%- endif -%}
+
+        <div class="product-actions" data-product-actions>
+          <button type="button" class="btn btn-outline btn-block" data-add-to-cart{% unless current_variant.available %} disabled{% endunless %}>{{ 'products.product.add_to_cart' | t }}</button>
+          <div class="buy-now-wrap" data-buy-now-wrap hidden>
+            {{ form | payment_button }}
           </div>
         </div>
-      {%- endif -%}
-
-      {%- if size_option_index -%}
-        <div class="option-group">
-          <div class="option-group__head">
-            <p class="eyebrow">{{ 'products.product.size' | t }}</p>
-            <button type="button" class="eyebrow" style="text-decoration: underline; text-underline-offset: 4px;" data-size-guide-open>{{ 'products.product.size_guide' | t }}</button>
-          </div>
-          <div class="size-btns" data-size-buttons>
-            {%- assign size_option_position = size_option_index | minus: 1 -%}
-            {%- assign size_option = product.options_with_values[size_option_position] -%}
-            {%- for value in size_option.values -%}
-              <button type="button" class="size-btn" data-size-value="{{ value }}">{{ value }}</button>
-            {%- endfor -%}
-          </div>
-          <p class="field-error" data-size-error hidden>{{ 'products.product.select_size' | t }}</p>
-        </div>
-      {%- endif -%}
-
-      <div class="product-actions">
-        <button type="button" class="btn btn-outline btn-block" data-add-to-cart>{{ 'products.product.add_to_cart' | t }}</button>
-        <button type="button" class="btn btn-primary btn-block" data-buy-now>{{ 'products.product.buy_now' | t }}</button>
-      </div>
-      <div class="product-actions-mobile">
-        <button type="button" class="btn btn-primary btn-block" data-buy-now>{{ 'products.product.buy_now' | t }}</button>
-        <button type="button" class="btn btn-outline btn-block" data-add-to-cart>{{ 'products.product.add_to_cart' | t }}</button>
-      </div>
+        <p class="field-error" data-buy-now-message hidden></p>
+      {%- endform -%}
 
       <div class="accordions">
         <div class="accordion-item is-open" data-accordion>

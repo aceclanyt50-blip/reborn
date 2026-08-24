@@ -2,7 +2,9 @@
   <div class="page-width">
     <div class="site-footer__grid">
       <div>
-        <p class="site-footer__brand">{{ shop.name | default: 'REBORN.' }}</p>
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}" class="site-footer__brand">
+          {% render 'logo', settings: settings, class: 'site-footer__logo' %}
+        </a>
         <p class="site-footer__desc">{{ section.settings.description }}</p>
         {%- if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_twitter != blank -%}
           <div class="site-footer__social">

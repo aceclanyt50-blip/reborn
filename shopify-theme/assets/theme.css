@@ -168,6 +168,11 @@ h1, h2, h3, .heading {
 @media (min-width: 640px) { .site-header__logo { font-size: 18px; } }
 @media (min-width: 768px) { .site-header__logo { font-size: 20px; } }
 
+/* Applies only when Theme settings → Logo → colour treatment is set to
+   "Force solid white" — a CSS filter for on-screen visibility on the black
+   theme. Never modifies the uploaded logo file itself. */
+.logo-invert { filter: brightness(0) invert(1); }
+
 .site-header__nav { display: none; align-items: center; gap: 36px; }
 @media (min-width: 768px) { .site-header__nav { display: flex; } }
 .site-header__nav a {
@@ -282,9 +287,8 @@ h1, h2, h3, .heading {
 .statement__headline { margin-top: var(--space-5); font-size: 30px; white-space: pre-line; }
 @media (min-width: 640px) { .statement__headline { font-size: 38px; } }
 @media (min-width: 768px) { .statement__headline { font-size: 48px; } }
-.statement__body { margin: var(--space-8) auto 0; max-width: 560px; font-size: 14px; line-height: 1.7; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.statement__body { margin: var(--space-8) auto 0; max-width: 560px; font-size: 14px; line-height: 1.7; color: var(--muted); }
 @media (min-width: 640px) { .statement__body { font-size: 16px; } }
-.section-light .statement__body { color: color-mix(in srgb, var(--ink) 70%, transparent); }
 
 .cinematic { position: relative; width: 100%; height: 70vh; min-height: 420px; overflow: hidden; background: var(--ink); }
 @media (min-width: 640px) { .cinematic { height: 85vh; } }
@@ -326,11 +330,11 @@ h1, h2, h3, .heading {
 .newsletter__headline { margin-top: var(--space-4); font-size: 30px; }
 @media (min-width: 640px) { .newsletter__headline { font-size: 38px; } }
 @media (min-width: 768px) { .newsletter__headline { font-size: 44px; } }
-.newsletter__sub { margin: var(--space-4) auto 0; max-width: 340px; font-size: 14px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
-.newsletter__form { margin: var(--space-8) auto 0; max-width: 380px; display: flex; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
-.newsletter__form input { flex: 1; background: transparent; border: 0; outline: none; padding: var(--space-3) var(--space-4); font-size: 12px; letter-spacing: 0.04em; }
-.newsletter__form input::placeholder { color: color-mix(in srgb, var(--ink) 40%, transparent); }
-.newsletter__form button { flex-shrink: 0; background: var(--ink); color: var(--bone); padding: var(--space-3) var(--space-5); font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; }
+.newsletter__sub { margin: var(--space-4) auto 0; max-width: 340px; font-size: 14px; color: var(--muted); }
+.newsletter__form { margin: var(--space-8) auto 0; max-width: 380px; display: flex; border: 1px solid var(--hairline); }
+.newsletter__form input { flex: 1; background: transparent; border: 0; outline: none; padding: var(--space-3) var(--space-4); font-size: 12px; letter-spacing: 0.04em; color: var(--bone); }
+.newsletter__form input::placeholder { color: var(--muted); }
+.newsletter__form button { flex-shrink: 0; background: var(--bone); color: var(--ink); padding: var(--space-3) var(--space-5); font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; }
 .newsletter__success { margin-top: var(--space-8); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .newsletter__error { margin-top: var(--space-3); font-size: 12px; color: var(--error); }
 
@@ -342,7 +346,7 @@ h1, h2, h3, .heading {
 .site-footer__grid { display: grid; gap: var(--space-12); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .site-footer__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 768px) { .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
-.site-footer__brand { font-size: 18px; font-weight: 800; letter-spacing: var(--tracking-label); }
+.site-footer__brand { display: inline-block; font-size: 18px; font-weight: 800; letter-spacing: var(--tracking-label); }
 .site-footer__desc { margin-top: var(--space-4); max-width: 320px; font-size: 12px; line-height: 1.6; color: var(--muted); }
 .site-footer__col-title { font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
 .site-footer__col ul { margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
@@ -457,10 +461,25 @@ h1, h2, h3, .heading {
 .size-btn[disabled] { opacity: .3; text-decoration: line-through; cursor: not-allowed; }
 .field-error { margin-top: var(--space-2); font-size: 11px; color: var(--error); }
 
-.product-actions { margin-top: var(--space-8); display: none; gap: var(--space-3); }
-@media (min-width: 640px) { .product-actions { display: flex; } }
-.product-actions-mobile { margin-top: var(--space-8); display: flex; flex-direction: column; gap: var(--space-3); }
-@media (min-width: 640px) { .product-actions-mobile { display: none; } }
+/* One responsive action row (real Shopify product form + native dynamic
+   checkout button) instead of duplicated mobile/desktop markup — order
+   flips via flex-direction so Buy Now leads on mobile, Add to Cart leads
+   on desktop, matching the original design without a second DOM copy
+   (a second {{ form | payment_button }} instance would collide). */
+.product-actions {
+  margin-top: var(--space-8); display: flex; flex-direction: column-reverse; gap: var(--space-3);
+}
+@media (min-width: 640px) { .product-actions { flex-direction: row; } }
+.product-actions > .btn { width: 100%; }
+@media (min-width: 640px) { .product-actions > * { flex: 1; } }
+.buy-now-wrap { width: 100%; }
+.buy-now-wrap[hidden] { display: none; }
+.buy-now-wrap .shopify-payment-button { width: 100%; }
+.buy-now-wrap .shopify-payment-button__button { width: 100%; min-height: 50px; }
+.buy-now-wrap .shopify-payment-button__button--unbranded {
+  background: var(--bone); color: var(--ink); text-transform: uppercase;
+  letter-spacing: var(--tracking-label); font-size: 12px; border-radius: 0;
+}
 
 .accordions { margin-top: var(--space-10); border-top: 1px solid var(--hairline); }
 .accordion-item { border-bottom: 1px solid var(--hairline); }
@@ -501,12 +520,12 @@ h1, h2, h3, .heading {
 }
 @media (min-width: 640px) { .modal { align-items: center; } }
 .modal__panel {
-  pointer-events: auto; max-height: 85vh; width: 100%; max-width: 560px; overflow-y: auto;
+  pointer-events: none; max-height: 85vh; width: 100%; max-width: 560px; overflow-y: auto;
   background: var(--bone); color: var(--ink); padding: var(--space-6);
   transform: translateY(100%); transition: transform .35s var(--ease-premium);
 }
 @media (min-width: 640px) { .modal__panel { padding: var(--space-8); transform: translateY(20px); opacity: 0; transition: transform .3s, opacity .3s; } }
-.modal.is-open .modal__panel { transform: translateY(0); opacity: 1; }
+.modal.is-open .modal__panel { pointer-events: auto; transform: translateY(0); opacity: 1; }
 .modal__head { display: flex; align-items: center; justify-content: space-between; }
 .size-chart { margin-top: var(--space-6); overflow-x: auto; }
 .size-chart table { min-width: 360px; font-size: 12px; text-align: left; }

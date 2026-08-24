@@ -1,10 +1,18 @@
 /*
   REBORN. product page — real Shopify variant picking.
-  Add to Cart / Buy Now always add the actual matched Shopify variant via
-  /cart/add.js. Unavailable size/colour combinations are disabled and
-  cannot be added. Colour changes re-fetch the product page's own
-  section (Section Rendering API: ?section_id=main) so the gallery/price
-  shown always match Shopify's real variant data — no fabricated state.
+
+  Add to Cart adds the matched Shopify variant via /cart/add.js.
+  Buy Now is Shopify's own native accelerated/dynamic checkout button
+  ({{ form | payment_button }}, rendered server-side in main-product.liquid
+  inside a real {% form 'product' %}) — this script only keeps that form's
+  hidden `id` field in sync with the selected variant and shows/hides the
+  button based on whether a valid, available variant is selected. It never
+  builds its own checkout request or redirect.
+
+  Unavailable size/colour combinations are disabled and cannot be added.
+  Colour changes re-fetch the product page's own section (Section
+  Rendering API: ?section_id=main) so the gallery/price shown always
+  match Shopify's real variant data — no fabricated state.
 */
 (function () {
   "use strict";
@@ -13,7 +21,11 @@
     var root = document.querySelector("[data-product-root]");
     if (!root) return;
 
-    var productScript = root.querySelector("[data-product-json]");
+    // Queried from `document`, not `root`: this script tag is a sibling of
+    // [data-product-root] in main-product.liquid (same reason the sticky
+    // add-to-cart lookup below is document-scoped too), not a descendant.
+    var productScript = document.querySelector("[data-product-json]");
+    if (!productScript) return;
     var product = JSON.parse(productScript.textContent);
     var colorIndex = parseInt(root.getAttribute("data-color-option-index"), 10) || null;
     var sizeIndex = parseInt(root.getAttribute("data-size-option-index"), 10) || null;
@@ -27,9 +39,12 @@
     };
 
     var sizeError = root.querySelector("[data-size-error]");
-    var addButtons = root.querySelectorAll("[data-add-to-cart]");
-    var buyButtons = root.querySelectorAll("[data-buy-now], [data-sticky-atc] [data-buy-now]");
-    var stickyAddButton = document.querySelector("[data-sticky-atc] [data-add-to-cart]");
+    // Queried from `document`, not `root`: the sticky mobile add-to-cart bar
+    // is a sibling of [data-product-root], not a descendant of it.
+    var addButtons = document.querySelectorAll("[data-add-to-cart]");
+    var formIdInput = root.querySelector("[data-product-form-id-input]");
+    var buyNowWrap = root.querySelector("[data-buy-now-wrap]");
+    var buyNowMessage = root.querySelector("[data-buy-now-message]");
 
     function optionValue(variant, index) {
       if (index === 1) return variant.option1;
@@ -83,14 +98,43 @@
 
     function setSelectedVariantId(id) {
       root.setAttribute("data-selected-variant-id", id);
+      // This hidden input is what Shopify's own dynamic checkout button
+      // (rendered via {{ form | payment_button }}) reads at click time —
+      // keeping it in sync is the whole mechanism, no custom redirect needed.
+      if (formIdInput) formIdInput.value = id;
+    }
+
+    // Shows Shopify's native Buy Now button only once a real, available
+    // variant is fully selected; otherwise hides it and explains why,
+    // exactly mirroring the Add to Cart validation instead of letting the
+    // customer land on checkout for the wrong (or no) variant.
+    function updateBuyNowVisibility(variant) {
+      if (!buyNowWrap) return;
+      var optionsComplete = (!colorIndex || state.color) && (!sizeIndex || state.size);
+      var ready = !!(variant && variant.available && optionsComplete);
+
+      buyNowWrap.hidden = !ready;
+
+      if (buyNowMessage) {
+        if (ready) {
+          buyNowMessage.hidden = true;
+        } else if (variant && !variant.available) {
+          buyNowMessage.textContent = window.themeStrings.soldOut || "This variant is sold out.";
+          buyNowMessage.hidden = false;
+        } else if (!optionsComplete) {
+          buyNowMessage.textContent = window.themeStrings.selectSize || "Please select a size.";
+          buyNowMessage.hidden = false;
+        } else {
+          buyNowMessage.hidden = true;
+        }
+      }
     }
 
     function updateButtons() {
       var variant = findVariant(state.color, state.size);
-      var canAdd = !!(variant && variant.available) && (!sizeIndex || state.size);
       addButtons.forEach(function (b) { b.disabled = !variant || !variant.available; });
-      buyButtons.forEach(function (b) { b.disabled = !variant || !variant.available; });
       if (variant) setSelectedVariantId(variant.id);
+      updateBuyNowVisibility(variant);
     }
 
     function fetchColorSection(color) {
@@ -182,17 +226,11 @@
       });
     });
 
-    buyButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (!requireSize()) return;
-        var id = currentVariantId();
-        if (!id) return;
-        btn.disabled = true;
-        window.Cart.add(id, 1).then(function () {
-          window.location.href = "/checkout";
-        });
-      });
-    });
+    // Buy Now is Shopify's own native dynamic checkout button — rendered
+    // by {{ form | payment_button }} in main-product.liquid and shown/hidden
+    // by updateBuyNowVisibility() above. There is nothing to wire up here:
+    // Shopify's checkout SDK reads the form's `id` field directly at click
+    // time and takes the customer straight to real Shopify checkout.
 
     // mobile gallery dots
     function initGallerySwipe() {

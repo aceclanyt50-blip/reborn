@@ -4,12 +4,8 @@
 <div class="site-header-wrap">
   <header class="site-header">
     <div class="page-width site-header__inner">
-      <a href="{{ routes.root_url }}" class="site-header__logo">
-        {%- if section.settings.logo -%}
-          <img src="{{ section.settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="120" height="{{ 120 | divided_by: section.settings.logo.aspect_ratio }}" style="height: 22px; width: auto;">
-        {%- else -%}
-          {{ shop.name | default: 'REBORN.' }}
-        {%- endif -%}
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+        {% render 'logo', settings: settings, class: 'site-header__logo' %}
       </a>
 
       <nav class="site-header__nav" aria-label="Primary">
@@ -22,7 +18,6 @@
 
       <div class="site-header__icons">
         <button type="button" class="icon-btn" aria-label="{{ 'general.nav.search' | t }}" data-search-open>{% render 'icon', name: 'search' %}</button>
-        <a href="{{ routes.account_url }}" class="icon-btn" aria-label="{{ 'general.nav.account' | t }}">{% render 'icon', name: 'user' %}</a>
         <button type="button" class="icon-btn" aria-label="{{ 'general.nav.cart' | t }}" data-cart-open>
           {% render 'icon', name: 'bag' %}
           {%- if cart.item_count > 0 -%}
@@ -45,7 +40,7 @@
   </header>
 </div>
 
-{% render 'mobile-menu', menu: menu %}
+{% render 'mobile-menu', menu: menu, settings: settings %}
 {% render 'search-overlay' %}
 
 {% schema %}
@@ -53,10 +48,8 @@
   "name": "Header",
   "settings": [
     {
-      "type": "image_picker",
-      "id": "logo",
-      "label": "Logo image",
-      "info": "Optional — leave blank to use the store name as a wordmark."
+      "type": "paragraph",
+      "content": "Logo image and sizing are set once under Theme settings → Logo, so the same artwork is used consistently across the header, mobile menu and footer."
     },
     {
       "type": "link_list",
