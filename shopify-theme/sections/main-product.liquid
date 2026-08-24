@@ -61,8 +61,8 @@
         {%- else -%}
           {%- assign front_label = product.title | append: ' — FRONT' -%}
           {%- assign back_label = product.title | append: ' — BACK' -%}
-          <div class="product-gallery-desktop__item">{% render 'placeholder', label: front_label, tone: 'charcoal', ratio: 'portrait' %}</div>
-          <div class="product-gallery-desktop__item">{% render 'placeholder', label: back_label, tone: 'charcoal', ratio: 'portrait' %}</div>
+          <div class="product-gallery-desktop__item">{% render 'placeholder', label: front_label, tone: 'charcoal', ratio: 'portrait', settings: settings %}</div>
+          <div class="product-gallery-desktop__item">{% render 'placeholder', label: back_label, tone: 'charcoal', ratio: 'portrait', settings: settings %}</div>
         {%- endfor -%}
       </div>
 
@@ -80,7 +80,7 @@
               >
             </div>
           {%- else -%}
-            <div class="product-gallery-mobile__slide">{% render 'placeholder', label: product.title, tone: 'charcoal', ratio: 'portrait' %}</div>
+            <div class="product-gallery-mobile__slide">{% render 'placeholder', label: product.title, tone: 'charcoal', ratio: 'portrait', settings: settings %}</div>
           {%- endfor -%}
         </div>
         {%- if gallery_images.size > 1 -%}
@@ -111,9 +111,8 @@
             {%- assign color_option_position = color_option_index | minus: 1 -%}
             {%- assign color_option = product.options_with_values[color_option_position] -%}
             {%- for value in color_option.values -%}
-              {%- capture hex %}{% render 'swatch-hex', value: value %}{% endcapture %}
               <button type="button" class="swatch-btn{% if value == current_color %} is-active{% endif %}" data-color-value="{{ value }}" aria-label="{{ value }}" aria-pressed="{% if value == current_color %}true{% else %}false{% endif %}">
-                <span style="background-color: {{ hex | strip }};"></span>
+                {% render 'swatch-dot', value: value, settings: settings %}
               </button>
             {%- endfor -%}
           </div>

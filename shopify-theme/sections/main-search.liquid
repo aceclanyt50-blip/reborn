@@ -14,7 +14,7 @@
       <div class="product-grid" style="margin-top: var(--space-10);">
         {%- for item in search.results -%}
           {%- if item.object_type == 'product' -%}
-            <div data-reveal>{% render 'product-card', product: item %}</div>
+            <div data-reveal>{% render 'product-card', product: item, settings: settings %}</div>
           {%- endif -%}
         {%- endfor -%}
       </div>

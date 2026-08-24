@@ -19,7 +19,7 @@
                 loading="lazy"
               >
             {%- else -%}
-              {% render 'placeholder', label: block.settings.label, tone: block.settings.tone, ratio: 'square' %}
+              {% render 'placeholder', label: block.settings.label, tone: block.settings.tone, ratio: 'square', settings: settings %}
             {%- endif -%}
             <figcaption class="details-grid__caption">{{ block.settings.label }}</figcaption>
           </figure>

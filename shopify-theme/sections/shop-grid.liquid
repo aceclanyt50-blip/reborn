@@ -17,7 +17,7 @@
           {%- assign is_priority = false -%}
           {%- if forloop.index0 < 4 -%}{%- assign is_priority = true -%}{%- endif -%}
           <div data-reveal data-reveal-delay="{{ forloop.index0 | modulo: 4 | times: 70 }}">
-            {% render 'product-card', product: product, priority: is_priority %}
+            {% render 'product-card', product: product, priority: is_priority, settings: settings %}
           </div>
         {%- endfor -%}
       </div>

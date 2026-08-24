@@ -310,10 +310,10 @@
       var variants = variantsScript ? JSON.parse(variantsScript.textContent) : [];
       var imageMap = imagesScript ? JSON.parse(imagesScript.textContent).byVariantId : {};
       var frontImg = card.querySelector("[data-card-image-front]");
-      var swatchLabels = Array.prototype.map.call(card.querySelectorAll(".product-card__swatch"), function (s) {
-        return s.getAttribute("aria-label");
+      var swatchColors = Array.prototype.map.call(swatches, function (s) {
+        return s.getAttribute("data-color-value") || s.getAttribute("aria-label");
       });
-      var activeColor = swatchLabels[0] || null;
+      var activeColor = swatchColors[0] || null;
 
       function variantsForColor(color) {
         if (!color) return variants;
@@ -363,13 +363,28 @@
       swatches.forEach(function (swatch, i) {
         swatch.addEventListener("click", function (e) {
           e.preventDefault();
-          activeColor = swatchLabels[i];
-          swatches.forEach(function (s) { s.classList.remove("is-active"); });
-          swatch.classList.add("is-active");
-          var match = variantsForColor(activeColor)[0];
-          if (match && frontImg && imageMap[match.id]) {
-            frontImg.src = imageMap[match.id];
+          activeColor = swatchColors[i];
+
+          swatches.forEach(function (s) {
+            var isThis = s === swatch;
+            s.classList.toggle("is-active", isThis);
+            s.setAttribute("aria-pressed", isThis ? "true" : "false");
+          });
+
+          // Prefer this colourway's real variant image; if none is set for
+          // any matching variant, leave the current image exactly as-is
+          // rather than inventing or blanking it.
+          var candidates = variantsForColor(activeColor);
+          var withImage = candidates.filter(function (v) { return imageMap[v.id]; })[0];
+          if (withImage && frontImg && "src" in frontImg) {
+            // Clear srcset/sizes first — browsers prioritise srcset over src
+            // for responsive selection, so a stale srcset would silently
+            // keep showing the old colourway's image.
+            frontImg.removeAttribute("srcset");
+            frontImg.removeAttribute("sizes");
+            frontImg.src = imageMap[withImage.id];
           }
+
           if (quickadd && quickadd.classList.contains("is-open")) renderSizes();
         });
       });

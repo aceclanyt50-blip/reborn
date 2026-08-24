@@ -1,6 +1,6 @@
 {% comment %}
   Editorial product card — real Shopify product, real variants.
-  Usage: {% render 'product-card', product: product, priority: false %}
+  Usage: {% render 'product-card', product: product, priority: false, settings: settings %}
 {% endcomment %}
 {% liquid
   assign front_image = product.featured_image
@@ -20,45 +20,47 @@
     <span class="product-card__badge">{{ 'products.product.sold_out' | t }}</span>
   {%- endif -%}
 
-  <a href="{{ product.url }}" class="product-card__media" data-card-media>
-    {%- if front_image -%}
-      <img
-        class="is-front"
-        src="{{ front_image | image_url: width: 600 }}"
-        srcset="{{ front_image | image_url: width: 400 }} 400w, {{ front_image | image_url: width: 600 }} 600w, {{ front_image | image_url: width: 900 }} 900w"
-        sizes="(min-width: 1024px) 25vw, 50vw"
-        alt="{{ front_image.alt | default: product.title | escape }}"
-        width="{{ front_image.width }}" height="{{ front_image.height }}"
-        loading="{% if priority %}eager{% else %}lazy{% endif %}"
-        data-card-image-front
-      >
-    {%- else -%}
-      <div data-card-image-front>{% render 'placeholder', label: product.title, tone: 'charcoal', ratio: 'portrait' %}</div>
-    {%- endif -%}
-    {%- if back_image -%}
-      <img
-        class="is-back"
-        src="{{ back_image | image_url: width: 600 }}"
-        srcset="{{ back_image | image_url: width: 400 }} 400w, {{ back_image | image_url: width: 600 }} 600w"
-        sizes="(min-width: 1024px) 25vw, 50vw"
-        alt=""
-        aria-hidden="true"
-        width="{{ back_image.width }}" height="{{ back_image.height }}"
-        loading="lazy"
-        data-card-image-back
-      >
-    {%- endif -%}
-  </a>
+  <div class="product-card__media-wrap">
+    <a href="{{ product.url }}" class="product-card__media" data-card-media>
+      {%- if front_image -%}
+        <img
+          class="is-front"
+          src="{{ front_image | image_url: width: 600 }}"
+          srcset="{{ front_image | image_url: width: 400 }} 400w, {{ front_image | image_url: width: 600 }} 600w, {{ front_image | image_url: width: 900 }} 900w"
+          sizes="(min-width: 1024px) 25vw, 50vw"
+          alt="{{ front_image.alt | default: product.title | escape }}"
+          width="{{ front_image.width }}" height="{{ front_image.height }}"
+          loading="{% if priority %}eager{% else %}lazy{% endif %}"
+          data-card-image-front
+        >
+      {%- else -%}
+        <div data-card-image-front>{% render 'placeholder', label: product.title, tone: 'charcoal', ratio: 'portrait', settings: settings %}</div>
+      {%- endif -%}
+      {%- if back_image -%}
+        <img
+          class="is-back"
+          src="{{ back_image | image_url: width: 600 }}"
+          srcset="{{ back_image | image_url: width: 400 }} 400w, {{ back_image | image_url: width: 600 }} 600w"
+          sizes="(min-width: 1024px) 25vw, 50vw"
+          alt=""
+          aria-hidden="true"
+          width="{{ back_image.width }}" height="{{ back_image.height }}"
+          loading="lazy"
+          data-card-image-back
+        >
+      {%- endif -%}
+    </a>
 
-  {%- if product.available -%}
-    <div class="product-card__quickadd" data-quickadd data-product-handle="{{ product.handle }}">
-      <button type="button" class="product-card__quickadd-btn" data-quickadd-open>
-        {% render 'icon', name: 'plus', class: 'icon-sm' %} {{ 'products.product.quick_add' | t }}
-      </button>
-      <div class="product-card__quickadd-sizes" data-quickadd-sizes></div>
-    </div>
-    <div class="product-card__added" data-quickadd-added hidden>{{ 'products.product.added' | t }}</div>
-  {%- endif -%}
+    {%- if product.available -%}
+      <div class="product-card__quickadd" data-quickadd data-product-handle="{{ product.handle }}">
+        <button type="button" class="product-card__quickadd-btn" data-quickadd-open>
+          {% render 'icon', name: 'plus', class: 'icon-sm' %} {{ 'products.product.quick_add' | t }}
+        </button>
+        <div class="product-card__quickadd-sizes" data-quickadd-sizes></div>
+      </div>
+      <div class="product-card__added" data-quickadd-added hidden>{{ 'products.product.added' | t }}</div>
+    {%- endif -%}
+  </div>
 
   <div class="product-card__info">
     <a href="{{ product.url }}">
@@ -76,15 +78,16 @@
   {%- if color_option and color_option.values.size > 1 -%}
     <div class="product-card__swatches">
       {%- for value in color_option.values -%}
-        {%- capture hex %}{% render 'swatch-hex', value: value %}{% endcapture %}
         <button
           type="button"
           class="product-card__swatch{% if forloop.first %} is-active{% endif %}"
           data-card-swatch
+          data-color-value="{{ value }}"
           aria-label="{{ value }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
           title="{{ value }}"
         >
-          <span style="background-color: {{ hex | strip }};"></span>
+          {% render 'swatch-dot', value: value, settings: settings %}
         </button>
       {%- endfor -%}
     </div>

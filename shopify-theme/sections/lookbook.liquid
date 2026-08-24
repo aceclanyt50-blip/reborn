@@ -22,7 +22,7 @@
                 loading="lazy"
               >
             {%- else -%}
-              {% render 'placeholder', label: block.settings.label, tone: block.settings.tone, ratio: 'portrait' %}
+              {% render 'placeholder', label: block.settings.label, tone: block.settings.tone, ratio: 'portrait', settings: settings %}
             {%- endif -%}
           </figure>
         </div>

@@ -1,0 +1,36 @@
+{% comment %}
+  Renders one colourway swatch dot as a complete <span style="background-color: …">
+  element. Resolves the colour directly (no {% capture %} around {% render %} —
+  that pattern is unreliable across Liquid engines) so it works everywhere the
+  first time.
+
+  Prefers Shopify's native swatch config (Admin → product options → swatches)
+  when present; falls back to REBORN.'s own palette by name so swatches look
+  correct with zero extra setup. Never invents a colour for an unrecognised
+  value — falls back to a neutral grey rather than guessing.
+
+  Usage: {% render 'swatch-dot', value: option_value, settings: settings %}
+{% endcomment %}
+{%- liquid
+  assign v = value.swatch.color | default: value | downcase
+  assign hex = settings.color_grey
+
+  if value.swatch.color
+    assign hex = value.swatch.color
+  elsif v == 'washed black' or v == 'black'
+    assign hex = settings.color_ink
+  elsif v == 'washed charcoal' or v == 'charcoal'
+    assign hex = settings.color_charcoal
+  elsif v == 'washed grey' or v == 'faded grey' or v == 'grey' or v == 'gray'
+    assign hex = settings.color_grey
+  elsif v == 'midnight navy' or v == 'navy'
+    assign hex = settings.color_navy
+  elsif v == 'earth brown' or v == 'brown'
+    assign hex = settings.color_brown
+  elsif v == 'washed olive' or v == 'olive'
+    assign hex = settings.color_olive
+  elsif v == 'vintage off-white' or v == 'off-white' or v == 'offwhite' or v == 'bone'
+    assign hex = settings.color_offwhite
+  endif
+-%}
+<span style="background-color: {{ hex }};"></span>

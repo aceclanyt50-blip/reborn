@@ -1,6 +1,6 @@
 {% comment %}
   Renders one real Shopify cart line (drawer or full cart page).
-  Usage: {% render 'cart-line', item: item, forloop: forloop %}
+  Usage: {% render 'cart-line', item: item, forloop: forloop, settings: settings %}
 {% endcomment %}
 <div class="cart-line" data-cart-line data-line="{{ forloop.index }}" data-key="{{ item.key }}" data-variant-id="{{ item.variant_id }}">
   <a href="{{ item.url }}" class="cart-line__image">
@@ -13,7 +13,7 @@
         loading="lazy"
       >
     {%- else -%}
-      {% render 'placeholder', label: item.product.title, tone: 'charcoal', ratio: 'portrait' %}
+      {% render 'placeholder', label: item.product.title, tone: 'charcoal', ratio: 'portrait', settings: settings %}
     {%- endif -%}
   </a>
   <div class="cart-line__body">

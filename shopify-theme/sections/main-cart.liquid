@@ -19,7 +19,7 @@
 
     <div class="cart-page__list">
       {%- for item in cart.items -%}
-        {% render 'cart-line', item: item, forloop: forloop %}
+        {% render 'cart-line', item: item, forloop: forloop, settings: settings %}
       {%- endfor -%}
     </div>
 

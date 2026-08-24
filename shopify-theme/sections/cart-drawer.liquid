@@ -56,7 +56,7 @@
       </div>
     {%- else -%}
       {%- for item in cart.items -%}
-        {% render 'cart-line', item: item, forloop: forloop %}
+        {% render 'cart-line', item: item, forloop: forloop, settings: settings %}
       {%- endfor -%}
     {%- endif -%}
   </div>

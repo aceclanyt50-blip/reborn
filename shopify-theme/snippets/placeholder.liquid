@@ -4,13 +4,15 @@
   the theme editor. Never shows a broken image.
 
   Usage:
-    {% render 'placeholder', label: 'HERO — CAMPAIGN', tone: 'black', ratio: 'wide' %}
+    {% render 'placeholder', label: 'HERO — CAMPAIGN', tone: 'black', ratio: 'wide', settings: settings %}
 
   Params:
-    label — text shown on the placeholder (required)
-    tone  — 'black' | 'charcoal' | 'grey' | 'navy' | 'brown' | 'olive' | 'bone' (default 'charcoal')
-    ratio — 'portrait' | 'square' | 'landscape' | 'wide' (default 'portrait')
-    class — optional extra class on the wrapping <svg>
+    label    — text shown on the placeholder (required)
+    tone     — 'black' | 'charcoal' | 'grey' | 'navy' | 'brown' | 'olive' | 'bone' (default 'charcoal')
+    ratio    — 'portrait' | 'square' | 'landscape' | 'wide' (default 'portrait')
+    class    — optional extra class on the wrapping <svg>
+    settings — the theme's `settings` object (required — {% render %} is scope-isolated
+               and does not inherit it automatically; this snippet reads settings.color_*)
 {% endcomment %}
 
 {% liquid
