@@ -1,0 +1,267 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "REBORN.",
+    "theme_version": "1.0.0",
+    "theme_author": "REBORN.",
+    "theme_documentation_url": "https://reborn.com/pages/theme-docs",
+    "theme_support_email": "support@reborn.com"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Primary"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink (background / dark text)",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "color_bone",
+        "label": "Bone (light background / light text)",
+        "default": "#F2F0EA"
+      },
+      {
+        "type": "header",
+        "content": "Secondary palette"
+      },
+      {
+        "type": "color",
+        "id": "color_charcoal",
+        "label": "Washed charcoal",
+        "default": "#3A3A3A"
+      },
+      {
+        "type": "color",
+        "id": "color_grey",
+        "label": "Faded grey",
+        "default": "#9A988F"
+      },
+      {
+        "type": "color",
+        "id": "color_navy",
+        "label": "Midnight navy",
+        "default": "#1B2230"
+      },
+      {
+        "type": "color",
+        "id": "color_brown",
+        "label": "Earth brown",
+        "default": "#5A4632"
+      },
+      {
+        "type": "color",
+        "id": "color_olive",
+        "label": "Washed olive",
+        "default": "#5C5B3F"
+      },
+      {
+        "type": "color",
+        "id": "color_offwhite",
+        "label": "Vintage off-white",
+        "default": "#E9E3D3"
+      },
+      {
+        "type": "header",
+        "content": "Feedback"
+      },
+      {
+        "type": "color",
+        "id": "color_error",
+        "label": "Error / sold out",
+        "default": "#F87171"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Display / headings"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "archivo_n7"
+      },
+      {
+        "type": "range",
+        "id": "font_heading_tracking",
+        "label": "Heading letter-spacing",
+        "min": -30,
+        "max": 40,
+        "step": 2,
+        "unit": "0.01em",
+        "default": -2
+      },
+      {
+        "type": "header",
+        "content": "Body / labels"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "archivo_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_label_tracking",
+        "label": "Uppercase label letter-spacing",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "0.01em",
+        "default": 12
+      },
+      {
+        "type": "paragraph",
+        "content": "REBORN. is designed around a single strong grotesk used at multiple weights. Shopify serves the chosen fonts from its own font library — no external font requests are made."
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Max content width",
+        "min": 1200,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "spacing_sections",
+        "label": "Space between sections",
+        "min": 0,
+        "max": 160,
+        "step": 8,
+        "unit": "px",
+        "default": 0
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart behaviour",
+        "options": [
+          { "value": "drawer", "label": "Slide-out drawer" },
+          { "value": "page", "label": "Cart page only" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "free_shipping_enable",
+        "label": "Show free shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "default": 120,
+        "info": "In your store's currency, e.g. 120 = £120.00"
+      }
+    ]
+  },
+  {
+    "name": "Announcement bar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "announcement_enable",
+        "label": "Show announcement bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement text",
+        "default": "FREE SHIPPING ON ORDERS OVER £120 — THE OUTGROWN COLLECTION IS LIVE NOW"
+      },
+      {
+        "type": "url",
+        "id": "announcement_link",
+        "label": "Announcement link (optional)"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Accounts"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "X / Twitter URL"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Displayed at 32 x 32px"
+      }
+    ]
+  },
+  {
+    "name": "Analytics",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Add pixel IDs to enable tracking. Leave blank to skip — no placeholder IDs are ever sent. Shopify's own checkout/order analytics work automatically regardless of these settings."
+      },
+      {
+        "type": "text",
+        "id": "ga4_id",
+        "label": "GA4 Measurement ID",
+        "info": "e.g. G-XXXXXXXXXX. Prefer Shopify's built-in Google & YouTube app when possible — it covers GA4 + Google Ads with server-side accuracy."
+      },
+      {
+        "type": "text",
+        "id": "meta_pixel_id",
+        "label": "Meta Pixel ID",
+        "info": "Prefer Shopify's built-in Facebook & Instagram app — it uses the Conversions API for more reliable tracking than a client-side pixel alone."
+      },
+      {
+        "type": "text",
+        "id": "tiktok_pixel_id",
+        "label": "TikTok Pixel ID",
+        "info": "Prefer Shopify's built-in TikTok app when available in your region."
+      }
+    ]
+  }
+]

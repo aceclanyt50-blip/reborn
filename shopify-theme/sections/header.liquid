@@ -1,0 +1,70 @@
+{% liquid
+  assign menu = linklists[section.settings.menu]
+%}
+<div class="site-header-wrap">
+  <header class="site-header">
+    <div class="page-width site-header__inner">
+      <a href="{{ routes.root_url }}" class="site-header__logo">
+        {%- if section.settings.logo -%}
+          <img src="{{ section.settings.logo | image_url: width: 240 }}" alt="{{ shop.name }}" width="120" height="{{ 120 | divided_by: section.settings.logo.aspect_ratio }}" style="height: 22px; width: auto;">
+        {%- else -%}
+          {{ shop.name | default: 'REBORN.' }}
+        {%- endif -%}
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary">
+        {%- if menu -%}
+          {%- for link in menu.links -%}
+            <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+      </nav>
+
+      <div class="site-header__icons">
+        <button type="button" class="icon-btn" aria-label="{{ 'general.nav.search' | t }}" data-search-open>{% render 'icon', name: 'search' %}</button>
+        <a href="{{ routes.account_url }}" class="icon-btn" aria-label="{{ 'general.nav.account' | t }}">{% render 'icon', name: 'user' %}</a>
+        <button type="button" class="icon-btn" aria-label="{{ 'general.nav.cart' | t }}" data-cart-open>
+          {% render 'icon', name: 'bag' %}
+          {%- if cart.item_count > 0 -%}
+            <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+          {%- endif -%}
+        </button>
+      </div>
+
+      <div class="site-header__icons-mobile">
+        <button type="button" class="icon-btn" aria-label="{{ 'general.nav.search' | t }}" data-search-open>{% render 'icon', name: 'search' %}</button>
+        <button type="button" class="icon-btn" aria-label="{{ 'general.nav.cart' | t }}" data-cart-open>
+          {% render 'icon', name: 'bag' %}
+          {%- if cart.item_count > 0 -%}
+            <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+          {%- endif -%}
+        </button>
+        <button type="button" class="icon-btn" aria-label="{{ 'general.nav.menu' | t }}" data-mobile-menu-open>{% render 'icon', name: 'menu' %}</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+{% render 'mobile-menu', menu: menu %}
+{% render 'search-overlay' %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image",
+      "info": "Optional — leave blank to use the store name as a wordmark."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu",
+      "info": "Manage links under Online Store → Navigation. Desktop shows all top-level links; mobile shows them in the slide-out menu."
+    }
+  ]
+}
+{% endschema %}

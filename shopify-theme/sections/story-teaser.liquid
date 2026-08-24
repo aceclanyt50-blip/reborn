@@ -1,0 +1,53 @@
+<section class="section-dark section-pad">
+  <div class="page-width" style="display: grid; gap: var(--space-10); align-items: center;">
+    <div class="story-teaser-grid" style="display: grid; gap: var(--space-10); grid-template-columns: 1fr;">
+      <div data-reveal data-reveal-image>
+        <div style="position: relative; aspect-ratio: 4/5; width: 100%; overflow: hidden; background: var(--charcoal);">
+          {%- if section.settings.image -%}
+            <img
+              src="{{ section.settings.image | image_url: width: 900 }}"
+              srcset="{{ section.settings.image | image_url: width: 600 }} 600w, {{ section.settings.image | image_url: width: 900 }} 900w"
+              sizes="(min-width: 768px) 50vw, 100vw"
+              alt="{{ section.settings.image.alt | escape }}"
+              width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}"
+              loading="lazy"
+              style="width:100%;height:100%;object-fit:cover;"
+            >
+          {%- else -%}
+            {% render 'placeholder', label: 'THE STORY — EDITORIAL', tone: 'olive', ratio: 'portrait' %}
+          {%- endif -%}
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal data-reveal-delay="80">{{ section.settings.eyebrow }}</p>
+        <h2 class="heading" style="margin-top: var(--space-5); font-size: 30px;" data-reveal data-reveal-delay="140">{{ section.settings.headline }}</h2>
+        <p style="margin-top: var(--space-6); max-width: 420px; font-size: 14px; line-height: 1.7; color: var(--muted);" data-reveal data-reveal-delay="200">{{ section.settings.body }}</p>
+        <a href="{{ section.settings.link | default: '/pages/story' }}" style="display: inline-block; margin-top: var(--space-8); border-bottom: 1px solid var(--hairline); padding-bottom: 4px; font-size: 12px; letter-spacing: var(--tracking-label);" data-reveal data-reveal-delay="260">{{ section.settings.link_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .story-teaser-grid { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Story teaser",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE STORY" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "EVERY VERSION HAD TO DIE." },
+    { "type": "textarea", "id": "body", "label": "Body copy", "default": "REBORN. started with a question nobody answers honestly: what did you have to let go of to become who you are right now?" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "READ THE STORY" }
+  ],
+  "presets": [
+    { "name": "Story teaser" }
+  ]
+}
+{% endschema %}

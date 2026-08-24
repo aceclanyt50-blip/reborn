@@ -1,0 +1,17 @@
+{% comment %} Usage: {% render 'size-guide-modal', product_type: product.type %} {% endcomment %}
+<div class="modal-scrim" data-size-guide-scrim></div>
+<div class="modal" data-size-guide-modal aria-hidden="true">
+  <div class="modal__panel" role="dialog" aria-label="{{ 'products.product.size_guide' | t }}">
+    <div class="modal__head">
+      <p class="label" style="color: var(--ink);">{{ 'products.product.size_guide' | t | upcase }}</p>
+      <button type="button" class="icon-btn" aria-label="Close size guide" data-size-guide-close>{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="size-chart">
+      {% render 'size-chart', product_type: product_type %}
+    </div>
+    <p class="size-chart__note">
+      Measurements are of the garment, laid flat. For a true-to-size fit, compare against a piece you already own.
+      Between sizes? We recommend sizing up for the relaxed, boxy fits across THE OUTGROWN COLLECTION.
+    </p>
+  </div>
+</div>

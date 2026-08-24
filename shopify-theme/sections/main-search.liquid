@@ -1,0 +1,29 @@
+<div class="page-width" style="padding-top: var(--space-12); padding-bottom: var(--space-20);">
+  <div data-reveal>
+    <h1 class="heading" style="font-size: 28px;">
+      {%- if search.performed -%}
+        {{ 'general.search.results_count' | t: count: search.results_count }} — "{{ search.terms }}"
+      {%- else -%}
+        {{ 'general.nav.search' | t }}
+      {%- endif -%}
+    </h1>
+  </div>
+
+  {%- if search.performed -%}
+    {%- if search.results.size > 0 -%}
+      <div class="product-grid" style="margin-top: var(--space-10);">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            <div data-reveal>{% render 'product-card', product: item %}</div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p style="margin-top: var(--space-10); font-size: 12px; color: var(--muted);">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Search results" }
+{% endschema %}

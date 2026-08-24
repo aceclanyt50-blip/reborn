@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "hero": { "type": "hero" },
+    "statement": { "type": "statement" },
+    "cinematic": { "type": "cinematic" },
+    "shop-grid": { "type": "shop-grid" },
+    "story-teaser": { "type": "story-teaser" },
+    "details-grid": { "type": "details-grid" },
+    "lookbook": { "type": "lookbook" },
+    "newsletter": { "type": "newsletter" }
+  },
+  "order": ["hero", "statement", "cinematic", "shop-grid", "story-teaser", "details-grid", "lookbook", "newsletter"]
+}

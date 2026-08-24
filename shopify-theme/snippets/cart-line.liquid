@@ -1,0 +1,38 @@
+{% comment %}
+  Renders one real Shopify cart line (drawer or full cart page).
+  Usage: {% render 'cart-line', item: item, forloop: forloop %}
+{% endcomment %}
+<div class="cart-line" data-cart-line data-line="{{ forloop.index }}" data-key="{{ item.key }}" data-variant-id="{{ item.variant_id }}">
+  <a href="{{ item.url }}" class="cart-line__image">
+    {%- if item.image -%}
+      <img
+        src="{{ item.image | image_url: width: 200 }}"
+        srcset="{{ item.image | image_url: width: 200 }} 1x, {{ item.image | image_url: width: 400 }} 2x"
+        alt="{{ item.image.alt | default: item.product.title | escape }}"
+        width="200" height="{{ 200 | divided_by: item.image.aspect_ratio | default: 250 }}"
+        loading="lazy"
+      >
+    {%- else -%}
+      {% render 'placeholder', label: item.product.title, tone: 'charcoal', ratio: 'portrait' %}
+    {%- endif -%}
+  </a>
+  <div class="cart-line__body">
+    <div class="cart-line__top">
+      <div>
+        <a href="{{ item.url }}"><p class="cart-line__title">{{ item.product.title }}</p></a>
+        {%- if item.variant.title != 'Default Title' -%}
+          <p class="cart-line__variant">{{ item.variant.title | replace: ' / ', ' / ' }}</p>
+        {%- endif -%}
+      </div>
+      <p class="cart-line__price" data-line-price>{{ item.final_line_price | money }}</p>
+    </div>
+    <div class="cart-line__bottom">
+      <div class="qty-stepper" data-qty-stepper>
+        <button type="button" data-qty-decrease aria-label="Decrease quantity">{% render 'icon', name: 'minus', class: 'icon-sm' %}</button>
+        <span data-qty-value>{{ item.quantity }}</span>
+        <button type="button" data-qty-increase aria-label="Increase quantity">{% render 'icon', name: 'plus', class: 'icon-sm' %}</button>
+      </div>
+      <button type="button" class="cart-line__remove" data-cart-remove>{{ 'general.cart.remove' | t }}</button>
+    </div>
+  </div>
+</div>

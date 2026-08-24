@@ -1,0 +1,13 @@
+{%- if settings.announcement_enable and settings.announcement_text != blank -%}
+<div class="announcement-bar">
+  <div class="announcement-bar__track" aria-hidden="false">
+    {%- for i in (1..6) -%}
+      {%- if settings.announcement_link != blank -%}
+        <a href="{{ settings.announcement_link }}" class="announcement-bar__item">{{ settings.announcement_text }}</a>
+      {%- else -%}
+        <span class="announcement-bar__item">{{ settings.announcement_text }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}

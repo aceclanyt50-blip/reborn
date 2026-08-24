@@ -1,0 +1,34 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_ink": "#0A0A0A",
+      "color_bone": "#F2F0EA",
+      "color_charcoal": "#3A3A3A",
+      "color_grey": "#9A988F",
+      "color_navy": "#1B2230",
+      "color_brown": "#5A4632",
+      "color_olive": "#5C5B3F",
+      "color_offwhite": "#E9E3D3",
+      "color_error": "#F87171",
+      "font_heading": "archivo_n7",
+      "font_heading_tracking": -2,
+      "font_body": "archivo_n4",
+      "font_label_tracking": 12,
+      "page_width": 1440,
+      "spacing_sections": 0,
+      "cart_type": "drawer",
+      "free_shipping_enable": true,
+      "free_shipping_threshold": 120,
+      "announcement_enable": true,
+      "announcement_text": "FREE SHIPPING ON ORDERS OVER £120 — THE OUTGROWN COLLECTION IS LIVE NOW",
+      "announcement_link": "",
+      "social_instagram": "",
+      "social_tiktok": "",
+      "social_twitter": "",
+      "ga4_id": "",
+      "meta_pixel_id": "",
+      "tiktok_pixel_id": ""
+    }
+  }
+}

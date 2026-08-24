@@ -1,0 +1,22 @@
+<section class="section-light section-pad">
+  <div class="page-width statement">
+    <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+    <h2 class="statement__headline heading" data-reveal data-reveal-delay="100">{{ section.settings.headline }}</h2>
+    <p class="statement__body" data-reveal data-reveal-delay="200">{{ section.settings.body }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Outgrown Statement",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE OUTGROWN STATEMENT" },
+    { "type": "textarea", "id": "headline", "label": "Headline", "default": "YOU OUTGROW THE VERSION OF YOU THAT WAS NEVER MEANT TO LAST." },
+    { "type": "textarea", "id": "body", "label": "Body copy", "default": "THE OUTGROWN COLLECTION isn't a season — it's a shedding. Every piece is built for the space between who you were and who you're becoming." }
+  ],
+  "presets": [
+    { "name": "Outgrown Statement" }
+  ]
+}
+{% endschema %}

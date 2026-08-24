@@ -1,0 +1,21 @@
+{% comment %} Uses Shopify's native Predictive Search API (/search/suggest.json) — see assets/theme.js. {% endcomment %}
+<div id="SearchOverlay" class="search-overlay" aria-hidden="true" data-search-overlay>
+  <div class="search-overlay__inner">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__field">
+      {% render 'icon', name: 'search' %}
+      <input
+        type="search"
+        name="q"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        aria-label="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        data-search-input
+      >
+      <button type="button" class="icon-btn" aria-label="Close search" data-search-close>{% render 'icon', name: 'close' %}</button>
+    </form>
+    <div class="search-overlay__results" data-search-results>
+      <ul data-search-results-list></ul>
+      <p class="search-overlay__empty" data-search-empty hidden></p>
+    </div>
+  </div>
+</div>

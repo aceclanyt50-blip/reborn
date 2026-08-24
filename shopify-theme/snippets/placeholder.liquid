@@ -1,0 +1,75 @@
+{% comment %}
+  Renders an on-brand generated placeholder (dark gradient + grain + label)
+  for any image slot that doesn't have real photography assigned yet in
+  the theme editor. Never shows a broken image.
+
+  Usage:
+    {% render 'placeholder', label: 'HERO — CAMPAIGN', tone: 'black', ratio: 'wide' %}
+
+  Params:
+    label — text shown on the placeholder (required)
+    tone  — 'black' | 'charcoal' | 'grey' | 'navy' | 'brown' | 'olive' | 'bone' (default 'charcoal')
+    ratio — 'portrait' | 'square' | 'landscape' | 'wide' (default 'portrait')
+    class — optional extra class on the wrapping <svg>
+{% endcomment %}
+
+{% liquid
+  assign ph_tone = tone | default: 'charcoal'
+  assign ph_ratio = ratio | default: 'portrait'
+  assign ph_label = label | default: 'REBORN.'
+
+  case ph_tone
+    when 'black'
+      assign ph_base = settings.color_ink
+      assign ph_text_color = settings.color_bone
+    when 'grey'
+      assign ph_base = settings.color_grey
+      assign ph_text_color = settings.color_ink
+    when 'navy'
+      assign ph_base = settings.color_navy
+      assign ph_text_color = settings.color_bone
+    when 'brown'
+      assign ph_base = settings.color_brown
+      assign ph_text_color = settings.color_bone
+    when 'olive'
+      assign ph_base = settings.color_olive
+      assign ph_text_color = settings.color_bone
+    when 'bone'
+      assign ph_base = settings.color_offwhite
+      assign ph_text_color = settings.color_ink
+    else
+      assign ph_base = settings.color_charcoal
+      assign ph_text_color = settings.color_bone
+  endcase
+
+  assign ph_deep = settings.color_ink
+
+  case ph_ratio
+    when 'square'
+      assign ph_w = 1000
+      assign ph_h = 1000
+    when 'landscape'
+      assign ph_w = 1500
+      assign ph_h = 1000
+    when 'wide'
+      assign ph_w = 1920
+      assign ph_h = 1080
+    else
+      assign ph_w = 1000
+      assign ph_h = 1250
+  endcase
+%}
+<svg class="ph-svg {{ ph_class }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ ph_w }} {{ ph_h }}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{ ph_label }}">
+  <defs>
+    <linearGradient id="ph-bg-{{ ph_label | handle }}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{{ ph_base }}" />
+      <stop offset="100%" stop-color="{{ ph_deep }}" />
+    </linearGradient>
+  </defs>
+  <rect width="{{ ph_w }}" height="{{ ph_h }}" fill="url(#ph-bg-{{ ph_label | handle }})" />
+  <rect width="{{ ph_w }}" height="{{ ph_h }}" fill="{{ ph_text_color }}" opacity="0.035" />
+  <rect x="{{ ph_w | times: 0.04 }}" y="{{ ph_h | times: 0.04 }}" width="{{ ph_w | times: 0.92 }}" height="{{ ph_h | times: 0.92 }}" fill="none" stroke="{{ ph_text_color }}" stroke-opacity="0.18" stroke-width="1.5" />
+  <text x="{{ ph_w | times: 0.07 }}" y="{{ ph_h | times: 0.09 }}" font-family="Helvetica, Arial, sans-serif" font-size="{{ ph_w | times: 0.018 }}" letter-spacing="{{ ph_w | times: 0.003 }}" fill="{{ ph_text_color }}" fill-opacity="0.55">REBORN.</text>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="{{ ph_w | times: 0.026 }}" letter-spacing="{{ ph_w | times: 0.002 }}" fill="{{ ph_text_color }}" fill-opacity="0.82">{{ ph_label | upcase }}</text>
+  <text x="{{ ph_w | times: 0.07 }}" y="{{ ph_h | times: 0.955 }}" font-family="Helvetica, Arial, sans-serif" font-size="{{ ph_w | times: 0.014 }}" fill="{{ ph_text_color }}" fill-opacity="0.4">IMAGE SLOT — ADD IN THEME EDITOR</text>
+</svg>

@@ -1,0 +1,31 @@
+<div class="simple-page">
+  <div data-reveal>
+    <h1 class="heading">{{ page.title | default: 'SIZE GUIDE' }}</h1>
+    <p>THE OUTGROWN COLLECTION is cut relaxed and boxy by design. Measurements below are of the garment, laid flat. Between sizes? Size up.</p>
+  </div>
+
+  <div style="margin-top: var(--space-14); display: flex; flex-direction: column; gap: var(--space-14);">
+    <div data-reveal>
+      <p class="label" style="color: var(--bone);">TOPS — HOODIES, LONG SLEEVE, TEES, SWEATS</p>
+      <div class="size-chart" style="margin-top: var(--space-4);">{% render 'size-chart', product_type: 'Hoodie' %}</div>
+    </div>
+    <div data-reveal data-reveal-delay="100">
+      <p class="label" style="color: var(--bone);">BOTTOMS — SHORTS, PANTS</p>
+      <div class="size-chart" style="margin-top: var(--space-4);">{% render 'size-chart', product_type: 'Pants' %}</div>
+    </div>
+    <div data-reveal data-reveal-delay="200">
+      <p class="label" style="color: var(--bone);">DENIM — JORTS</p>
+      <div class="size-chart" style="margin-top: var(--space-4);">{% render 'size-chart', product_type: 'Denim' %}</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .simple-page .size-chart table { color: var(--bone); }
+  .simple-page .size-chart th { color: var(--muted); border-bottom-color: var(--hairline); }
+  .simple-page .size-chart td { border-bottom-color: var(--hairline); }
+</style>
+
+{% schema %}
+{ "name": "Size guide page" }
+{% endschema %}

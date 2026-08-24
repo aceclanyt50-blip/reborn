@@ -1,0 +1,105 @@
+{% comment %}
+  Editorial product card — real Shopify product, real variants.
+  Usage: {% render 'product-card', product: product, priority: false %}
+{% endcomment %}
+{% liquid
+  assign front_image = product.featured_image
+  assign back_image = product.images[1] | default: front_image
+  assign color_option = blank
+  for option in product.options_with_values
+    assign opt_name_down = option.name | downcase
+    if opt_name_down == 'colour' or opt_name_down == 'color'
+      assign color_option = option
+    endif
+  endfor
+%}
+<div class="product-card" data-product-card>
+  {%- if product.compare_at_price_max > product.price -%}
+    <span class="product-card__badge product-card__badge--sale">Sale</span>
+  {%- elsif product.available == false -%}
+    <span class="product-card__badge">{{ 'products.product.sold_out' | t }}</span>
+  {%- endif -%}
+
+  <a href="{{ product.url }}" class="product-card__media" data-card-media>
+    {%- if front_image -%}
+      <img
+        class="is-front"
+        src="{{ front_image | image_url: width: 600 }}"
+        srcset="{{ front_image | image_url: width: 400 }} 400w, {{ front_image | image_url: width: 600 }} 600w, {{ front_image | image_url: width: 900 }} 900w"
+        sizes="(min-width: 1024px) 25vw, 50vw"
+        alt="{{ front_image.alt | default: product.title | escape }}"
+        width="{{ front_image.width }}" height="{{ front_image.height }}"
+        loading="{% if priority %}eager{% else %}lazy{% endif %}"
+        data-card-image-front
+      >
+    {%- else -%}
+      <div data-card-image-front>{% render 'placeholder', label: product.title, tone: 'charcoal', ratio: 'portrait' %}</div>
+    {%- endif -%}
+    {%- if back_image -%}
+      <img
+        class="is-back"
+        src="{{ back_image | image_url: width: 600 }}"
+        srcset="{{ back_image | image_url: width: 400 }} 400w, {{ back_image | image_url: width: 600 }} 600w"
+        sizes="(min-width: 1024px) 25vw, 50vw"
+        alt=""
+        aria-hidden="true"
+        width="{{ back_image.width }}" height="{{ back_image.height }}"
+        loading="lazy"
+        data-card-image-back
+      >
+    {%- endif -%}
+  </a>
+
+  {%- if product.available -%}
+    <div class="product-card__quickadd" data-quickadd data-product-handle="{{ product.handle }}">
+      <button type="button" class="product-card__quickadd-btn" data-quickadd-open>
+        {% render 'icon', name: 'plus', class: 'icon-sm' %} {{ 'products.product.quick_add' | t }}
+      </button>
+      <div class="product-card__quickadd-sizes" data-quickadd-sizes></div>
+    </div>
+    <div class="product-card__added" data-quickadd-added hidden>{{ 'products.product.added' | t }}</div>
+  {%- endif -%}
+
+  <div class="product-card__info">
+    <a href="{{ product.url }}">
+      <p class="product-card__title">{{ product.title }}</p>
+      {%- if product.type != blank -%}<p class="product-card__subtitle">{{ product.type }}</p>{%- endif -%}
+    </a>
+    <p class="product-card__price">
+      {%- if product.price_varies -%}{{ 'products.price.from' | t: price: product.price_min | money }}{%- else -%}
+        {%- if product.compare_at_price_max > product.price -%}<s>{{ product.compare_at_price_max | money }}</s>{%- endif -%}
+        {{ product.price | money }}
+      {%- endif -%}
+    </p>
+  </div>
+
+  {%- if color_option and color_option.values.size > 1 -%}
+    <div class="product-card__swatches">
+      {%- for value in color_option.values -%}
+        {%- capture hex %}{% render 'swatch-hex', value: value %}{% endcapture %}
+        <button
+          type="button"
+          class="product-card__swatch{% if forloop.first %} is-active{% endif %}"
+          data-card-swatch
+          aria-label="{{ value }}"
+          title="{{ value }}"
+        >
+          <span style="background-color: {{ hex | strip }};"></span>
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <script type="application/json" data-card-variants>
+    {{ product.variants | json }}
+  </script>
+  <script type="application/json" data-card-images>
+    {
+      "byVariantId": {
+        {%- for variant in product.variants -%}
+          "{{ variant.id }}": {{ variant.featured_image | default: front_image | image_url: width: 600 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    }
+  </script>
+</div>

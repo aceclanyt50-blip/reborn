@@ -1,0 +1,18 @@
+{% comment %} Slide-out mobile nav — reuses the same menu object as the header. {% endcomment %}
+<div class="overlay-scrim" data-mobile-menu-scrim></div>
+<aside id="MobileMenu" class="mobile-menu" role="dialog" aria-label="{{ 'general.nav.menu' | t }}" aria-hidden="true" data-mobile-menu>
+  <div class="mobile-menu__head">
+    <span class="site-header__logo">{{ shop.name | default: 'REBORN.' }}</span>
+    <button type="button" class="icon-btn" aria-label="Close menu" data-mobile-menu-close>{% render 'icon', name: 'close' %}</button>
+  </div>
+  <nav class="mobile-menu__nav" aria-label="Mobile">
+    {%- if menu -%}
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- endif -%}
+    <a href="{{ pages['size-guide'].url | default: '/pages/size-guide' }}">{{ 'general.nav.size_guide' | t }}</a>
+    <a href="{{ routes.account_url }}">{{ 'general.nav.account' | t }}</a>
+  </nav>
+  <p class="mobile-menu__tagline">{{ 'general.meta.tagline' | t }}</p>
+</aside>

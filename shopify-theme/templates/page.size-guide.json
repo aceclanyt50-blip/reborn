@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-page-size-guide" }
+  },
+  "order": ["main"]
+}

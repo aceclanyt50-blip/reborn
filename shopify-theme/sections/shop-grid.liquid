@@ -1,0 +1,51 @@
+{% liquid
+  assign featured_collection = collections[section.settings.collection]
+%}
+<section class="section-dark section-pad" id="shop">
+  <div class="page-width">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      <h2 class="section-head__headline heading" data-reveal data-reveal-delay="80">{{ section.settings.headline }}</h2>
+      {%- if section.settings.description != blank -%}
+        <p class="section-head__desc" data-reveal data-reveal-delay="160">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if featured_collection -%}
+      <div class="product-grid" style="margin-top: var(--space-16);">
+        {%- for product in featured_collection.products limit: section.settings.product_limit -%}
+          {%- assign is_priority = false -%}
+          {%- if forloop.index0 < 4 -%}{%- assign is_priority = true -%}{%- endif -%}
+          <div data-reveal data-reveal-delay="{{ forloop.index0 | modulo: 4 | times: 70 }}">
+            {% render 'product-card', product: product, priority: is_priority %}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div data-reveal style="margin-top: var(--space-16); text-align: center;">
+        <a href="{{ featured_collection.url }}" class="btn btn-outline">{{ 'collection.general.view_full_collection' | t }}</a>
+      </div>
+    {%- else -%}
+      <p style="margin-top: var(--space-10); text-align: center; font-size: 12px; color: var(--muted);">
+        Select a collection in the theme editor to display THE OUTGROWN COLLECTION here.
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the collection",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SHOP THE COLLECTION" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "THE OUTGROWN COLLECTION" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Nine pieces built around one idea: growth requires something to die first." },
+    { "type": "collection", "id": "collection", "label": "Collection to display" },
+    { "type": "range", "id": "product_limit", "label": "Products to show", "min": 4, "max": 24, "step": 4, "default": 8 }
+  ],
+  "presets": [
+    { "name": "Shop the collection" }
+  ]
+}
+{% endschema %}

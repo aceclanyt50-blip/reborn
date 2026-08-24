@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_ink }}">
+  {% render 'meta-tags' %}
+
+  {%- if settings.favicon -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  {{ content_for_header }}
+
+  {%- comment -%} Fonts are served from Shopify's own font library — no external requests. {%- endcomment -%}
+  {{ settings.font_heading | font_face: font_display: 'swap' }}
+  {{ settings.font_body | font_face: font_display: 'swap' }}
+
+  {% style %}
+    :root {
+      --ink: {{ settings.color_ink }};
+      --bone: {{ settings.color_bone }};
+      --charcoal: {{ settings.color_charcoal }};
+      --grey: {{ settings.color_grey }};
+      --navy: {{ settings.color_navy }};
+      --brown: {{ settings.color_brown }};
+      --olive: {{ settings.color_olive }};
+      --offwhite: {{ settings.color_offwhite }};
+      --error: {{ settings.color_error }};
+      --hairline: {{ settings.color_bone }}2b;
+      --muted: {{ settings.color_bone }}a3;
+
+      --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+      --font-heading-weight: {{ settings.font_heading.weight }};
+      --font-heading-style: {{ settings.font_heading.style }};
+      --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+      --font-body-weight: {{ settings.font_body.weight }};
+      --tracking-heading: {{ settings.font_heading_tracking | times: 0.01 }}em;
+      --tracking-label: {{ settings.font_label_tracking | times: 0.01 }}em;
+
+      --page-width: {{ settings.page_width }}px;
+      --section-spacing: {{ settings.spacing_sections }}px;
+    }
+  {% endstyle %}
+
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+  <script src="{{ 'money-format.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  {%- if template.name == 'product' -%}
+    <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+</head>
+<body class="template-{{ template.name | handleize }}">
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <script>
+    window.Shopify = window.Shopify || {};
+    Shopify.money_format = {{ shop.money_format | json }};
+    window.themeStrings = {
+      searchNoResults: {{ 'general.search.no_results' | t: terms: '%TERMS%' | json }},
+      adding: {{ 'products.product.adding' | t | json }},
+      added: {{ 'products.product.added' | t | json }}
+    };
+  </script>
+
+  <a class="skip-to-content" href="#MainContent">Skip to content</a>
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="MainContent" class="main-content">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  {% section 'cart-drawer' %}
+
+  {%- if settings.ga4_id != blank -%}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", {{ settings.ga4_id | json }});
+    </script>
+  {%- endif -%}
+
+  {%- if settings.meta_pixel_id != blank -%}
+    <script>window.metaPixelId = {{ settings.meta_pixel_id | json }};</script>
+    <script src="{{ 'pixel-meta.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+
+  {%- if settings.tiktok_pixel_id != blank -%}
+    <script>window.tiktokPixelId = {{ settings.tiktok_pixel_id | json }};</script>
+    <script src="{{ 'pixel-tiktok.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+</body>
+</html>

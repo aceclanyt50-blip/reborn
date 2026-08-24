@@ -1,0 +1,80 @@
+<section class="section-light section-pad">
+  <div class="page-width">
+    <div class="lookbook-head">
+      <div>
+        <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+        <h2 class="lookbook-head__headline heading" data-reveal data-reveal-delay="80">{{ section.settings.headline }}</h2>
+      </div>
+      <p class="eyebrow" data-reveal data-reveal-delay="140">{{ section.settings.description }}</p>
+    </div>
+
+    <div class="lookbook-grid">
+      {%- for block in section.blocks -%}
+        <div data-reveal data-reveal-delay="{{ forloop.index0 | modulo: 3 | times: 90 }}" data-reveal-image {{ block.shopify_attributes }}>
+          <figure class="lookbook-grid__tile">
+            {%- if block.settings.image -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 800 }}"
+                srcset="{{ block.settings.image | image_url: width: 500 }} 500w, {{ block.settings.image | image_url: width: 800 }} 800w"
+                sizes="(min-width: 768px) 33vw, 50vw"
+                alt="{{ block.settings.label | escape }}"
+                width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              {% render 'placeholder', label: block.settings.label, tone: block.settings.tone, ratio: 'portrait' %}
+            {%- endif -%}
+          </figure>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CAMPAIGN" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "THE LOOKBOOK" },
+    { "type": "text", "id": "description", "label": "Description", "default": "THE OUTGROWN COLLECTION, worn." }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Lookbook image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Placeholder label", "default": "LOOKBOOK" },
+        {
+          "type": "select", "id": "tone", "label": "Placeholder tone",
+          "options": [
+            { "value": "black", "label": "Black" },
+            { "value": "charcoal", "label": "Charcoal" },
+            { "value": "grey", "label": "Grey" },
+            { "value": "navy", "label": "Navy" },
+            { "value": "brown", "label": "Brown" },
+            { "value": "olive", "label": "Olive" },
+            { "value": "bone", "label": "Bone" }
+          ],
+          "default": "black"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "image", "settings": { "label": "LOOKBOOK — 01", "tone": "black" } },
+      { "type": "image", "settings": { "label": "LOOKBOOK — 02", "tone": "charcoal" } },
+      { "type": "image", "settings": { "label": "LOOKBOOK — 03", "tone": "navy" } },
+      { "type": "image", "settings": { "label": "LOOKBOOK — 04", "tone": "olive" } },
+      { "type": "image", "settings": { "label": "LOOKBOOK — 05", "tone": "brown" } },
+      { "type": "image", "settings": { "label": "LOOKBOOK — 06", "tone": "bone" } }
+    ]
+  },
+  "presets": [
+    { "name": "Lookbook" }
+  ]
+}
+{% endschema %}

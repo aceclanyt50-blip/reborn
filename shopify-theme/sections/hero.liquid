@@ -1,0 +1,69 @@
+{% liquid
+  assign has_video = false
+  if section.settings.video != blank
+    assign has_video = true
+  endif
+%}
+<section class="hero">
+  <div class="hero__media">
+    {%- if has_video -%}
+      <video autoplay muted loop playsinline poster="{{ section.settings.image | image_url: width: 1920 }}">
+        <source src="{{ section.settings.video.sources.last.url }}" type="video/mp4">
+      </video>
+    {%- elsif section.settings.image -%}
+      <img
+        src="{{ section.settings.image | image_url: width: 1920 }}"
+        srcset="{{ section.settings.image | image_url: width: 750 }} 750w, {{ section.settings.image | image_url: width: 1200 }} 1200w, {{ section.settings.image | image_url: width: 1920 }} 1920w, {{ section.settings.image | image_url: width: 2560 }} 2560w"
+        sizes="100vw"
+        alt="{{ section.settings.image.alt | default: section.settings.headline | escape }}"
+        width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}"
+        fetchpriority="high" loading="eager"
+      >
+    {%- else -%}
+      {% render 'placeholder', label: 'REBORN. — CAMPAIGN HERO', tone: 'black', ratio: 'wide' %}
+    {%- endif -%}
+  </div>
+  <div class="hero__scrim"></div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="hero__title heading">{{ section.settings.headline }}</h1>
+    {%- if section.settings.quote != blank -%}
+      <p class="hero__quote">&ldquo;{{ section.settings.quote }}&rdquo;</p>
+    {%- endif -%}
+    <div class="hero__ctas">
+      {%- if section.settings.primary_cta_label != blank -%}
+        <a href="{{ section.settings.primary_cta_link | default: '#' }}" class="btn btn-primary">{{ section.settings.primary_cta_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.secondary_cta_label != blank -%}
+        <a href="{{ section.settings.secondary_cta_link | default: '#' }}" class="btn btn-outline">{{ section.settings.secondary_cta_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="hero__scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "image", "label": "Hero image", "info": "Used as the fallback / poster when no video is set." },
+    { "type": "video", "id": "video", "label": "Hero video (optional)", "info": "Plays muted and looped in place of the image." },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE OUTGROWN COLLECTION" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "REBORN." },
+    { "type": "text", "id": "quote", "label": "Quote", "default": "EVERY VERSION HAD TO DIE." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "primary_cta_label", "label": "Primary button label", "default": "SHOP THE COLLECTION" },
+    { "type": "url", "id": "primary_cta_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_cta_label", "label": "Secondary button label", "default": "EXPLORE THE STORY" },
+    { "type": "url", "id": "secondary_cta_link", "label": "Secondary button link" }
+  ],
+  "presets": [
+    { "name": "Hero" }
+  ]
+}
+{% endschema %}

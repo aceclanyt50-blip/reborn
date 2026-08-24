@@ -1,0 +1,91 @@
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__brand">{{ shop.name | default: 'REBORN.' }}</p>
+        <p class="site-footer__desc">{{ section.settings.description }}</p>
+        {%- if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_twitter != blank -%}
+          <div class="site-footer__social">
+            {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" aria-label="Instagram">Instagram</a>{%- endif -%}
+            {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" aria-label="TikTok">TikTok</a>{%- endif -%}
+            {%- if settings.social_twitter != blank -%}<a href="{{ settings.social_twitter }}" aria-label="X / Twitter">X</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link_column' -%}
+          <div class="site-footer__col" {{ block.shopify_attributes }}>
+            <p class="site-footer__col-title">{{ block.settings.title }}</p>
+            <ul>
+              {%- assign col_menu = linklists[block.settings.menu] -%}
+              {%- if col_menu -%}
+                {%- for link in col_menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal_suffix }}</p>
+      <p class="label">{{ section.settings.tagline }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Brand description",
+      "default": "REBORN. is a premium streetwear label built around one idea — every version of you had to die for this one to exist."
+    },
+    {
+      "type": "text",
+      "id": "legal_suffix",
+      "label": "Legal line suffix",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "EVERY VERSION HAD TO DIE."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column title",
+          "default": "SHOP"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "Manage links under Online Store → Navigation."
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "link_column", "settings": { "title": "SHOP" } },
+      { "type": "link_column", "settings": { "title": "HELP" } },
+      { "type": "link_column", "settings": { "title": "REBORN." } }
+    ]
+  }
+}
+{% endschema %}

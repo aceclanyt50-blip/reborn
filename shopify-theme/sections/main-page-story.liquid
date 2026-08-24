@@ -1,0 +1,80 @@
+<section class="hero" style="height: 60vh; min-height: 380px;">
+  <div class="hero__media">
+    {%- if section.settings.image -%}
+      <img
+        src="{{ section.settings.image | image_url: width: 1920 }}"
+        srcset="{{ section.settings.image | image_url: width: 1200 }} 1200w, {{ section.settings.image | image_url: width: 1920 }} 1920w"
+        sizes="100vw"
+        alt="{{ section.settings.image.alt | escape }}"
+        width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}"
+        fetchpriority="high" loading="eager"
+      >
+    {%- else -%}
+      {% render 'placeholder', label: 'THE STORY — EDITORIAL', tone: 'olive', ratio: 'wide' %}
+    {%- endif -%}
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="heading" style="margin-top: var(--space-4); font-size: 34px;">{{ page.title | default: section.settings.headline }}</h1>
+  </div>
+</section>
+
+<section class="section-dark section-pad">
+  <div class="page-width" style="max-width: 680px; margin-inline: auto; display: flex; flex-direction: column; gap: var(--space-6);">
+    {%- if page.content != blank -%}
+      <div data-reveal style="font-size: 16px; line-height: 1.75; color: color-mix(in srgb, var(--bone) 85%, transparent);">{{ page.content }}</div>
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        <p data-reveal data-reveal-delay="{{ forloop.index0 | times: 80 }}" style="font-size: 16px; line-height: 1.75; color: color-mix(in srgb, var(--bone) 85%, transparent);" {{ block.shopify_attributes }}>{{ block.settings.paragraph }}</p>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="section-light section-pad">
+  <div class="page-width" style="display: grid; gap: var(--space-12); grid-template-columns: 1fr;">
+    <div class="story-teaser-grid" style="display: grid; gap: var(--space-10); grid-template-columns: 1fr 1fr;">
+      <div data-reveal>
+        <h2 class="heading" style="font-size: 22px;">{{ section.settings.shipping_title }}</h2>
+        <div style="margin-top: var(--space-4); font-size: 14px; line-height: 1.7; color: color-mix(in srgb, var(--ink) 70%, transparent);">{{ section.settings.shipping_copy }}</div>
+      </div>
+      <div data-reveal data-reveal-delay="100">
+        <h2 class="heading" style="font-size: 22px;">{{ section.settings.returns_title }}</h2>
+        <div style="margin-top: var(--space-4); font-size: 14px; line-height: 1.7; color: color-mix(in srgb, var(--ink) 70%, transparent);">{{ section.settings.returns_copy }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story page",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE STORY" },
+    { "type": "text", "id": "headline", "label": "Headline (fallback if page title is blank)", "default": "EVERY VERSION HAD TO DIE." },
+    { "type": "header", "content": "Shipping & returns" },
+    { "type": "text", "id": "shipping_title", "label": "Shipping title", "default": "SHIPPING" },
+    { "type": "richtext", "id": "shipping_copy", "label": "Shipping copy", "default": "<p>Dispatched within 2–4 business days. Free standard shipping on orders over £120.</p>" },
+    { "type": "text", "id": "returns_title", "label": "Returns title", "default": "RETURNS" },
+    { "type": "richtext", "id": "returns_copy", "label": "Returns copy", "default": "<p>Returns accepted within 14 days of delivery, unworn and with tags attached.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "name": "Paragraph",
+      "settings": [
+        { "type": "textarea", "id": "paragraph", "label": "Paragraph text" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "paragraph", "settings": { "paragraph": "REBORN. started with a question nobody answers honestly: what did you have to let go of to become who you are right now?" } },
+      { "type": "paragraph", "settings": { "paragraph": "THE OUTGROWN COLLECTION is what that looks like in fabric — heavyweight cotton, washes that fade on purpose, fits cut loose enough to move in." } },
+      { "type": "paragraph", "settings": { "paragraph": "You don't get to keep every version of yourself. REBORN. is for the ones who let the old one go anyway." } }
+    ]
+  }
+}
+{% endschema %}

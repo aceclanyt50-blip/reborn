@@ -1,0 +1,75 @@
+{% comment %}
+  The real Shopify cart drawer — renders directly from the `cart` object.
+  Re-fetched via the Section Rendering API (?sections=cart-drawer) after
+  every /cart/add.js, /cart/change.js call in assets/theme.js, so it always
+  reflects Shopify's actual cart state.
+{% endcomment %}
+<div id="CartDrawerScrim" class="overlay-scrim" data-cart-scrim></div>
+<aside
+  id="CartDrawer"
+  class="cart-drawer"
+  role="dialog"
+  aria-label="{{ 'general.cart.title' | t }}"
+  aria-hidden="true"
+  data-cart-drawer
+  data-cart-type="{{ settings.cart_type }}"
+>
+  <div class="cart-drawer__head">
+    <h2 class="label" style="color: var(--bone);">
+      {%- if cart.item_count > 0 -%}
+        {{ 'general.cart.title_count' | t: count: cart.item_count }}
+      {%- else -%}
+        {{ 'general.cart.title' | t }}
+      {%- endif -%}
+    </h2>
+    <button type="button" class="icon-btn" aria-label="Close cart" data-cart-close>{% render 'icon', name: 'close' %}</button>
+  </div>
+
+  {%- if settings.free_shipping_enable -%}
+    {% liquid
+      assign threshold_cents = settings.free_shipping_threshold | times: 100
+      assign remaining_cents = threshold_cents | minus: cart.total_price
+      assign progress = cart.total_price | times: 100.0 | divided_by: threshold_cents
+      if progress > 100
+        assign progress = 100
+      endif
+    %}
+    <div class="cart-drawer__progress">
+      {%- if remaining_cents > 0 -%}
+        <p class="eyebrow" style="color: var(--muted);">
+          {{ 'general.cart.free_shipping_remaining' | t: amount: remaining_cents | money }}
+        </p>
+      {%- else -%}
+        <p class="eyebrow" style="color: var(--bone);">{{ 'general.cart.free_shipping_unlocked' | t }}</p>
+      {%- endif -%}
+      <div class="cart-drawer__progress-track">
+        <div class="cart-drawer__progress-bar" style="width: {{ progress }}%;"></div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="cart-drawer__items">
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-drawer__empty">
+        <p class="eyebrow">{{ 'general.cart.empty' | t }}</p>
+        <button type="button" class="btn btn-outline" data-cart-close>{{ 'general.cart.continue_shopping' | t }}</button>
+      </div>
+    {%- else -%}
+      {%- for item in cart.items -%}
+        {% render 'cart-line', item: item, forloop: forloop %}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__row">
+        <span>{{ 'general.cart.subtotal' | t }}</span>
+        <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      <p class="eyebrow" style="margin-top: 4px;">{{ 'general.cart.shipping_note' | t }}</p>
+      <a href="/checkout" class="btn btn-primary btn-block" style="margin-top: var(--space-4);">{{ 'general.cart.checkout' | t }}</a>
+      <a href="{{ routes.cart_url }}" class="btn" style="margin-top: var(--space-3); width: 100%; text-decoration: underline; text-underline-offset: 4px; color: var(--muted); font-size: 11px;">{{ 'general.cart.view_cart' | t }}</a>
+    </div>
+  {%- endif -%}
+</aside>

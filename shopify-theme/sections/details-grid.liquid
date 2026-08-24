@@ -1,0 +1,78 @@
+<section class="section-dark section-pad">
+  <div class="page-width">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      <h2 class="section-head__headline heading" data-reveal data-reveal-delay="80">{{ section.settings.headline }}</h2>
+    </div>
+
+    <div class="details-grid">
+      {%- for block in section.blocks -%}
+        <div data-reveal data-reveal-delay="{{ forloop.index0 | times: 60 }}" data-reveal-image {{ block.shopify_attributes }}>
+          <figure class="details-grid__tile">
+            {%- if block.settings.image -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 500 }}"
+                srcset="{{ block.settings.image | image_url: width: 400 }} 400w, {{ block.settings.image | image_url: width: 600 }} 600w"
+                sizes="(min-width: 768px) 25vw, 50vw"
+                alt="{{ block.settings.label | escape }}"
+                width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              {% render 'placeholder', label: block.settings.label, tone: block.settings.tone, ratio: 'square' %}
+            {%- endif -%}
+            <figcaption class="details-grid__caption">{{ block.settings.label }}</figcaption>
+          </figure>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Details grid",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE DETAILS" },
+    { "type": "text", "id": "headline", "label": "Headline", "default": "BUILT TO BE FELT, NOT JUST SEEN." }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Detail tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Label", "default": "FABRIC" },
+        {
+          "type": "select", "id": "tone", "label": "Placeholder tone",
+          "options": [
+            { "value": "black", "label": "Black" },
+            { "value": "charcoal", "label": "Charcoal" },
+            { "value": "grey", "label": "Grey" },
+            { "value": "navy", "label": "Navy" },
+            { "value": "brown", "label": "Brown" },
+            { "value": "olive", "label": "Olive" },
+            { "value": "bone", "label": "Bone" }
+          ],
+          "default": "charcoal"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "tile", "settings": { "label": "FABRIC", "tone": "charcoal" } },
+      { "type": "tile", "settings": { "label": "STITCHING", "tone": "grey" } },
+      { "type": "tile", "settings": { "label": "PRINT", "tone": "black" } },
+      { "type": "tile", "settings": { "label": "LABELS", "tone": "brown" } },
+      { "type": "tile", "settings": { "label": "WASH", "tone": "navy" } },
+      { "type": "tile", "settings": { "label": "HARDWARE", "tone": "olive" } },
+      { "type": "tile", "settings": { "label": "PACKAGING", "tone": "bone" } }
+    ]
+  },
+  "presets": [
+    { "name": "Details grid" }
+  ]
+}
+{% endschema %}

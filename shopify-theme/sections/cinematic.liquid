@@ -1,0 +1,43 @@
+{% liquid
+  assign has_video = false
+  if section.settings.video != blank
+    assign has_video = true
+  endif
+%}
+<div class="cinematic" data-reveal data-reveal-image>
+  {%- if has_video -%}
+    <video autoplay muted loop playsinline poster="{{ section.settings.image | image_url: width: 1920 }}">
+      <source src="{{ section.settings.video.sources.last.url }}" type="video/mp4">
+    </video>
+  {%- elsif section.settings.image -%}
+    <img
+      src="{{ section.settings.image | image_url: width: 1920 }}"
+      srcset="{{ section.settings.image | image_url: width: 750 }} 750w, {{ section.settings.image | image_url: width: 1500 }} 1500w, {{ section.settings.image | image_url: width: 1920 }} 1920w"
+      sizes="100vw"
+      alt="{{ section.settings.image.alt | escape }}"
+      width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}"
+      loading="lazy"
+    >
+  {%- else -%}
+    {% render 'placeholder', label: 'CAMPAIGN FILM STILL', tone: 'charcoal', ratio: 'wide' %}
+  {%- endif -%}
+  <div class="cinematic__scrim"></div>
+  {%- if section.settings.caption != blank -%}
+    <p class="cinematic__caption">{{ section.settings.caption }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cinematic section",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Used as the fallback / poster when no video is set." },
+    { "type": "video", "id": "video", "label": "Video (optional)" },
+    { "type": "text", "id": "caption", "label": "Caption", "default": "SHOT ON FILM. THE OUTGROWN COLLECTION, PART I." }
+  ],
+  "presets": [
+    { "name": "Cinematic section" }
+  ]
+}
+{% endschema %}

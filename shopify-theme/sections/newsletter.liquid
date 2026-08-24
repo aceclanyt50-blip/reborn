@@ -1,0 +1,44 @@
+<section class="section-light section-pad">
+  <div class="page-width newsletter">
+    <h2 class="newsletter__headline heading" data-reveal>{{ section.settings.headline }}</h2>
+    <p class="newsletter__sub" data-reveal data-reveal-delay="80">{{ section.settings.subtext }}</p>
+
+    <div data-reveal data-reveal-delay="160">
+      {%- form 'customer', id: 'NewsletterForm', class: 'newsletter-form-wrap' -%}
+        <input type="hidden" name="contact[tags]" value="{{ section.settings.tags }}">
+        {%- if form.posted_successfully? -%}
+          <p class="newsletter__success">{{ 'newsletter.success' | t }}</p>
+        {%- else -%}
+          <div class="newsletter__form">
+            <input
+              type="email"
+              name="contact[email]"
+              placeholder="{{ 'newsletter.email_placeholder' | t }}"
+              aria-label="{{ 'newsletter.email_placeholder' | t }}"
+              required
+            >
+            <button type="submit">{{ 'newsletter.submit' | t }}</button>
+          </div>
+          {%- if form.errors -%}
+            <p class="newsletter__error">{{ form.errors.messages['email'] | default: 'newsletter.error' | t }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Email signup",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "headline", "label": "Headline", "default": "OUTGROW THE OLD VERSION." },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Get first access to new drops, limited pieces and REBORN. releases." },
+    { "type": "text", "id": "tags", "label": "Customer tags applied on signup", "default": "newsletter,outgrown-drop-002", "info": "Comma-separated tags added to the customer record in Shopify Admin → Customers." }
+  ],
+  "presets": [
+    { "name": "Email signup" }
+  ]
+}
+{% endschema %}

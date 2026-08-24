@@ -1,0 +1,100 @@
+{
+  "general": {
+    "meta": {
+      "tagline": "Every version had to die."
+    },
+    "nav": {
+      "shop": "Shop",
+      "collection": "The Outgrown Collection",
+      "story": "Story",
+      "search": "Search",
+      "account": "Account",
+      "cart": "Cart",
+      "menu": "Menu",
+      "size_guide": "Size Guide"
+    },
+    "search": {
+      "placeholder": "Search the outgrown collection",
+      "no_results": "No pieces match \"{{ terms }}\".",
+      "results_count": {
+        "one": "{{ count }} result",
+        "other": "{{ count }} results"
+      }
+    },
+    "cart": {
+      "title": "Your bag",
+      "title_count": {
+        "one": "Your bag (1)",
+        "other": "Your bag ({{ count }})"
+      },
+      "empty": "Your bag is empty",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "view_cart": "View full bag",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "shipping_note": "Shipping and taxes calculated at checkout.",
+      "free_shipping_remaining": "Add {{ amount }} more for free shipping",
+      "free_shipping_unlocked": "You've unlocked free shipping.",
+      "updating": "Updating…",
+      "error": "Something went wrong updating your bag. Please try again."
+    },
+    "account": {
+      "coming_soon": "Accounts are coming soon.",
+      "sign_in": "Sign in",
+      "orders": "Orders"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "adding": "Adding…",
+      "added": "Added to bag",
+      "buy_now": "Buy now",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "select_size": "Please select a size.",
+      "size_guide": "Size guide",
+      "description": "Description",
+      "fabric": "Fabric",
+      "fit": "Fit",
+      "wash": "Wash",
+      "shipping": "Shipping",
+      "returns": "Returns",
+      "colour": "Colour",
+      "size": "Size",
+      "quantity": "Quantity",
+      "one_size": "This is a one-size item.",
+      "quick_add": "Quick add",
+      "view_details": "View full details"
+    },
+    "price": {
+      "from": "From {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price"
+    }
+  },
+  "collection": {
+    "general": {
+      "all": "All",
+      "no_products": "No pieces in this category yet.",
+      "view_full_collection": "View full collection"
+    }
+  },
+  "newsletter": {
+    "heading": "Outgrow the old version.",
+    "subtext": "Get first access to new drops, limited pieces and REBORN. releases.",
+    "email_placeholder": "Email address",
+    "submit": "Join",
+    "success": "You're on the list.",
+    "error": "Something went wrong — please try again."
+  },
+  "sections": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "This version doesn't exist either.",
+      "link": "Back to shop"
+    }
+  }
+}
