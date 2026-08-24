@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// A single product in THE OUTGROWN COLLECTION. Image paths are never stored
+// here — they're derived from `slug` + colorway `slug` by convention, see
+// src/lib/images.ts. Drop real photography into public/images/products/...
+// following that convention and it replaces the placeholder automatically.
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  subtitle    String?
+  category    String
+  priceCents  Int
+  currency    String      @default("gbp")
+  description String
+  fabric      String?
+  fit         String?
+  wash        String?
+  shippingInfo String?
+  returnsInfo  String?
+  sizes       String   // JSON string[] e.g. ["XS","S","M","L","XL"]
+  details     String?  // JSON string[] of bullet points (fabric/stitching/etc.)
+  featured    Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  inventory   Int      @default(0)
+  createdAt   DateTime @default(now())
+  colorways   Colorway[]
+  OrderItem   OrderItem[]
+}
+
+model Colorway {
+  id        String  @id @default(cuid())
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  name      String
+  slug      String
+  swatchHex String
+  sortOrder Int     @default(0)
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  stripePaymentId   String?     @unique
+  status            String      @default("pending")
+  email             String
+  shippingName      String
+  shippingAddress1  String
+  shippingCity      String
+  shippingPostcode  String
+  shippingCountry   String
+  totalCents        Int
+  currency          String      @default("gbp")
+  createdAt         DateTime    @default(now())
+  items             OrderItem[]
+}
+
+model OrderItem {
+  id         String  @id @default(cuid())
+  order      Order   @relation(fields: [orderId], references: [id])
+  orderId    String
+  product    Product @relation(fields: [productId], references: [id])
+  productId  String
+  size       String?
+  colorway   String?
+  quantity   Int
+  priceCents Int
+}
